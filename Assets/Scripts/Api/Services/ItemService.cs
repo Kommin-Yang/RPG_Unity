@@ -14,7 +14,7 @@ public class ItemService
     {
         var request = new GenerateItemRequest
         {
-            CharacterId = characterId
+            Id = characterId
         };
 
         string json = JsonConvert.SerializeObject(request);

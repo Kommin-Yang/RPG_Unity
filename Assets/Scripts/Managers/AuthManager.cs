@@ -28,7 +28,7 @@ public class AuthManager
         PlayerPrefs.SetString("Jwt", response.Token);
 
         Debug.Log(response.Token); // TEST et a enlever apres !
-        Debug.Log("Connecté !");
+        Debug.Log("Connected!");
 
         return true;
     }
@@ -51,7 +51,7 @@ public class AuthManager
         if (response == null)
             return false;
 
-        Debug.Log($"Compte créé : {response.Username}");
+        Debug.Log($"Account created: {response.Username}");
         return true;
     }
 }

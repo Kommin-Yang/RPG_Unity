@@ -9,6 +9,12 @@ public class ApiManager : MonoBehaviour
     private AuthService AuthService { get; set; }
     public AuthManager AuthManager { get; private set; }
 
+    private ItemService ItemService { get; set; }
+    public ItemManager ItemManager { get; private set; }
+
+    private CharacterService CharacterService { get; set; }
+    public CharacterManager CharacterManager { get; private set; }
+
     private void Awake()
     {
         if (Instance != null)
@@ -25,5 +31,11 @@ public class ApiManager : MonoBehaviour
 
         AuthService = new AuthService(Api);
         AuthManager = new AuthManager(AuthService);
+
+        ItemService = new ItemService(Api);
+        ItemManager = new ItemManager(ItemService);
+
+        CharacterService = new CharacterService(Api);
+        CharacterManager = new CharacterManager(CharacterService);
     }
 }
