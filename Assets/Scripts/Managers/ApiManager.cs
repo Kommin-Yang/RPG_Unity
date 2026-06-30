@@ -6,6 +6,8 @@ public class ApiManager : MonoBehaviour
 
     public ApiClient Api { get; private set; }
 
+    public NetworkManager NetworkManager { get; private set; }
+
     private AuthService AuthService { get; set; }
     public AuthManager AuthManager { get; private set; }
 
@@ -28,6 +30,8 @@ public class ApiManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         Api = new ApiClient("https://localhost:7179/api/");
+
+        NetworkManager = new();
 
         AuthService = new AuthService(Api);
         AuthManager = new AuthManager(AuthService);

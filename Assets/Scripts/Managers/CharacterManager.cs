@@ -33,8 +33,7 @@ public class CharacterManager
 
         PlayerPrefs.SetString("Jwt", response.Token);
 
-        Debug.Log(response.Token); // TEST et a enlever apres !
-        Debug.Log("Character selected!");
+        await ApiManager.Instance.NetworkManager.ConnectToGameHub(id);
 
         return true;
     }

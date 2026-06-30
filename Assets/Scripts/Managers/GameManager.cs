@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    private void Awake()
+    {
+        Application.quitting += OnApplicationQuitting;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private async void Start()
     {
@@ -20,6 +25,17 @@ public class GameManager : MonoBehaviour
         StartGame();
     }
 
+    private async void OnApplicationQuitting()
+    {
+        await ApiManager.Instance.NetworkManager.DisconnectAsync();
+    }
+
+/*    public async void OnClickReturnToMenu()
+    {
+        await ApiManager.Instance.NetworkManager.DisconnectAsync();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MenuSceneToLoad");
+    }
+*/
     private async void StartGame()
     {
         Debug.Log("Game loading...");
