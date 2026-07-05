@@ -41,4 +41,24 @@ public class ApiClient
 
         return request.downloadHandler.text;
     }
+
+    public async Task<string> Get(string endpoint)
+    {
+        var request = new UnityWebRequest(
+            $"{_baseUrl}{endpoint}",
+            "GET");
+
+        request.downloadHandler = new DownloadHandlerBuffer();
+
+        if (!string.IsNullOrEmpty(Token))
+        {
+            request.SetRequestHeader(
+                "Authorization",
+                $"Bearer {Token}");
+        }
+
+        await request.SendWebRequest();
+
+        return request.downloadHandler.text;
+    }
 }

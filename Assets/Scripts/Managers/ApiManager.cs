@@ -17,6 +17,9 @@ public class ApiManager : MonoBehaviour
     private CharacterService CharacterService { get; set; }
     public CharacterManager CharacterManager { get; private set; }
 
+    public MonsterManager MonsterManager { get; private set; }
+    [SerializeField] private GameObject MonsterPrefab;
+
     private void Awake()
     {
         if (Instance != null)
@@ -41,5 +44,7 @@ public class ApiManager : MonoBehaviour
 
         CharacterService = new CharacterService(Api);
         CharacterManager = new CharacterManager(CharacterService);
+
+        MonsterManager = new MonsterManager(MonsterPrefab);
     }
 }

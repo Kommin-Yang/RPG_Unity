@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.SignalR.Client;
 using System.Threading.Tasks;
+using UnityEditor.MemoryProfiler;
 using UnityEngine;
 
 public class NetworkManager
@@ -17,6 +18,12 @@ public class NetworkManager
         _hubConnection.On<string>("ConnectedToWorld", (message) =>
         {
             Debug.Log("Message recieved: " + message);
+        });
+
+        _hubConnection.On<MonsterDto>("MonsterSpawned", (monsterInfo) =>
+        {
+            Debug.Log($"Un nouveau monstre vient d'apparaître : {monsterInfo.name} (ID: {monsterInfo.runtimeId})");
+            ApiManager.Instance.MonsterManager.SpawnMonsterInWorld(monsterInfo);
         });
 
         // Start the connection

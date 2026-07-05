@@ -38,6 +38,13 @@ public class CharacterService
         return JsonConvert.DeserializeObject<SelectCharacterResponse>(result);
     }
 
+    public async Task<GetAllCharactersDto> GetAllCharacters()
+    {
+        string result = await _api.Get("characters/getAllCharacters");
+
+        return JsonConvert.DeserializeObject<GetAllCharactersDto>(result);
+    }
+
     public async Task<AddXPResponse> AddXP(int xpAmount)
     {
         var request = new AddXPRequest

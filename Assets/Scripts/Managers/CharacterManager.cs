@@ -38,6 +38,18 @@ public class CharacterManager
         return true;
     }
 
+    public async Task<bool> GetAllCharacters()
+    {
+        var response = await _characterService.GetAllCharacters();
+
+        if (response == null)
+            return false;
+
+        // Init the UI with the data recieved from the API
+
+        return true;
+    }
+
     public async Task<bool> AddXP(int xpAmount)
     {
         var response = await _characterService.AddXP(xpAmount);
