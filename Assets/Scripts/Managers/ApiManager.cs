@@ -22,16 +22,19 @@ public class ApiManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
-
         DontDestroyOnLoad(gameObject);
 
+        InitManager();
+    }
+
+    private void InitManager()
+    {
         Api = new ApiClient("https://localhost:7179/api/");
 
         NetworkManager = new();
